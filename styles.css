@@ -1,13 +1,14 @@
 
+
 :root {
-    --ink: #252A2E;
-    --paper: #f9f9f6;
-    --white: #a7a705;
-    --navy: #252A2E;
-    --teal: #0b0b0b;
+    --ink: #17212B;
+    --paper: #F7F8FA;
+    --white: #FFFFFF;
+    --navy: #17324D;
+    --teal: #005A52;
     --muted: #46515D;
-    --border: #8A949B;
-    --error: #B00020;
+    --border: #B8C2CC;
+    --error: #A12622;
     --focus: #FFE600;
     --welding-orange: #FF6D00;
 }
@@ -39,6 +40,7 @@ a:hover {
     text-decoration-thickness: .18em;
 }
 
+/* Keyboard focus indicators */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -48,6 +50,7 @@ textarea:focus-visible {
     box-shadow: 0 0 0 2px var(--navy);
 }
 
+/* Skip link */
 .skip-link {
     position: absolute;
     left: 1rem;
@@ -64,6 +67,7 @@ textarea:focus-visible {
     top: 1rem;
 }
 
+/* Header */
 header {
     background: var(--navy);
     color: var(--white);
@@ -84,6 +88,7 @@ header p {
     color: #F1F4F7;
 }
 
+/* Navigation */
 nav {
     background: var(--navy);
     padding: .85rem 1rem;
@@ -115,6 +120,7 @@ nav a[aria-current="page"] {
     color: var(--navy);
 }
 
+/* Main content */
 main {
     width: min(1100px, calc(100% - 2.5rem));
     margin: 2rem auto 4rem;
@@ -176,6 +182,7 @@ main section:has(article) > h2 {
     grid-column: 1 / -1;
 }
 
+/* Project cards */
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -190,6 +197,7 @@ li {
     margin-block: .3rem;
 }
 
+/* Footer */
 footer {
     margin-top: 3rem;
     padding: 1.3rem;
@@ -204,6 +212,7 @@ footer p {
     color: var(--white);
 }
 
+/* Contact form */
 .contact-panel {
     margin-top: 2rem;
 }
@@ -285,6 +294,7 @@ textarea[aria-invalid="true"] {
     accent-color: var(--teal);
 }
 
+/* Submit button */
 .button {
     padding: .75rem 1.2rem;
     border: 2px solid var(--welding-orange);
@@ -301,6 +311,7 @@ textarea[aria-invalid="true"] {
     color: var(--white);
 }
 
+/* Form feedback */
 .error-summary {
     margin: 1rem 0;
     padding: 1rem 1.2rem;
@@ -329,6 +340,7 @@ textarea[aria-invalid="true"] {
     margin-top: 1.2rem;
 }
 
+/* Images and media */
 img,
 video,
 iframe {
@@ -336,52 +348,7 @@ iframe {
     height: auto;
 }
 
-@media (max-width: 800px) {
-    .project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    main {
-        width: calc(100% - 1.5rem);
-        margin: 1.2rem auto 3rem;
-    }
-
-    main section:has(article) {
-        grid-template-columns: 1fr;
-    }
-
-    main section:has(article) > h2 {
-        grid-column: auto;
-    }
-
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
-
-    nav ul {
-        flex-direction: column;
-        align-items: center;
-        gap: .25rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-/* Welding hazard and safety color guide */
-
+/* Welding safety color guide */
 .hazard-guide {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -430,3 +397,81 @@ iframe {
     color: #176B3A;
     background: #EDF7F0;
 }
+
+/* JavaScript mobile navigation toggle */
+.nav-toggle {
+    display: none;
+    margin: 0 auto;
+    padding: .65rem 1rem;
+    border: 2px solid var(--focus);
+    border-radius: .35rem;
+    background: var(--welding-orange);
+    color: var(--navy);
+    font: 700 1rem 'Inter', Arial, sans-serif;
+    cursor: pointer;
+}
+
+.nav-toggle:hover {
+    background: var(--white);
+}
+
+@media (max-width: 600px) {
+    .js-enabled nav[data-collapsible] .nav-toggle {
+        display: block;
+    }
+
+    .js-enabled nav[data-collapsible] ul {
+        display: none;
+    }
+
+    .js-enabled nav[data-collapsible] ul.is-open {
+        display: flex;
+    }
+}
+
+/* Responsive layout */
+@media (max-width: 800px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        width: calc(100% - 1.5rem);
+        margin: 1.2rem auto 3rem;
+    }
+
+    main section:has(article) {
+        grid-template-columns: 1fr;
+    }
+
+    main section:has(article) > h2 {
+        grid-column: auto;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .js-enabled nav[data-collapsible] ul {
+        flex-direction: column;
+        align-items: center;
+        gap: .25rem;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+

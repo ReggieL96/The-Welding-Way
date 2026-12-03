@@ -1,64 +1,60 @@
 
-(function () {
-    "use strict";
+/* ================================
+   THE WELDING WAY - NAVIGATION
+================================ */
 
-    const nav = document.querySelector(
-        'nav[aria-label="Main navigation"]'
-    );
+document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.querySelector("nav[data-collapsible]");
 
-    if (!nav) return;
+    if (!nav) {
+        return;
+    }
 
     const menu = nav.querySelector("ul");
 
-    if (!menu) return;
+    if (!menu) {
+        return;
+    }
 
-    // Create the mobile menu button
-    const toggle = document.createElement("button");
+    // Create the mobile menu button.
+    const menuButton = document.createElement("button");
 
-    toggle.type = "button";
-    toggle.className = "nav-toggle";
-    toggle.setAttribute("aria-controls", "primary-menu");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.textContent = "Menu";
+    menuButton.type = "button";
+    menuButton.className = "menu-toggle";
+    menuButton.textContent = "☰ Menu";
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-controls", "main-navigation");
 
-    menu.id = "primary-menu";
+    menu.id = "main-navigation";
 
-    nav.insertBefore(toggle, menu);
+    // Add the button to the navigation.
+    nav.insertBefore(menuButton, menu);
 
-    document.documentElement.classList.add("js-enabled");
+    // Open and close the mobile menu.
+    menuButton.addEventListener("click", function () {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
 
-    // Open and close the menu
-    toggle.addEventListener("click", function () {
-        const expanded =
-            toggle.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menu.classList.toggle("is-open", !isOpen);
 
-        toggle.setAttribute(
-            "aria-expanded",
-            String(!expanded)
-        );
-
-        menu.classList.toggle("is-open", !expanded);
-
-        toggle.textContent = expanded
-            ? "Menu"
-            : "Close menu";
+        menuButton.textContent = isOpen ? "☰ Menu" : "✕ Close";
     });
 
-    // Close the menu after selecting a link
-    menu.addEventListener("click", function (event) {
-        if (event.target.closest("a")) {
-            toggle.setAttribute("aria-expanded", "false");
+    // Close the menu after a navigation link is selected.
+    menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            menuButton.setAttribute("aria-expanded", "false");
             menu.classList.remove("is-open");
-            toggle.textContent = "Menu";
-        }
+            menuButton.textContent = "☰ Menu";
+        });
     });
 
-    // Reset the menu when returning to desktop width
+    // Reset the menu when the screen becomes larger.
     window.addEventListener("resize", function () {
-        if (window.matchMedia("(min-width: 601px)").matches) {
-            toggle.setAttribute("aria-expanded", "false");
+        if (window.innerWidth > 650) {
+            menuButton.setAttribute("aria-expanded", "false");
             menu.classList.remove("is-open");
-            toggle.textContent = "Menu";
+            menuButton.textContent = "☰ Menu";
         }
     });
-}());
+});
